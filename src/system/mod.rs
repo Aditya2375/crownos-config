@@ -4,6 +4,7 @@
 //! never write them.
 
 pub mod ai;
+pub mod android;
 pub mod setup;
 pub mod setup_state;
 
@@ -11,6 +12,7 @@ pub use ai::{
     Accelerator, AcceleratorKind, AcceleratorVendor, AiConfig, AiConfigError, Backend, Device,
     Runtime,
 };
+pub use android::{ANDROID_CONFIG_PATH, AndroidConfig, AndroidConfigError, AndroidTier};
 pub use setup::{
     Browser, BrowserEngine, DeveloperTool, DeveloperTools, ONLINE_PACKAGES_PATH,
     PLAYWRIGHT_BROWSERS_PATH, PLAYWRIGHT_MCP_SERVER, PLAYWRIGHT_PREFIX, PackageSource,

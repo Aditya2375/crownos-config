@@ -38,6 +38,7 @@
 //! ```
 
 pub mod agents;
+pub mod android;
 pub mod app_actions;
 pub mod appearance;
 pub mod bar;
@@ -65,6 +66,7 @@ pub mod voice;
 pub mod wifi;
 
 pub use agents::{AccessDecision, Agents, AgentsKey};
+pub use android::{Android, AndroidKey};
 pub use app_actions::{AppAction, AppActions, AppActionsKey};
 pub use appearance::{
     AccentColor, AnimationProfile, Appearance, AppearanceKey, CloseAnimation, MinimizeAnimation,
@@ -162,6 +164,7 @@ macro_rules! by_name {
 
 by_name!(
     Agents,
+    Android,
     Appearance,
     Bar,
     Bluetooth,

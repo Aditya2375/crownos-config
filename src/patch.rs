@@ -21,6 +21,8 @@ pub enum PatchError {
     UnknownSection(String),
     #[error("section `{section}` has no key `{key}`")]
     UnknownKey { section: &'static str, key: String },
+    #[error("`{section}.{key}` is only for the user file, not for a distro layer")]
+    UserOnlyKey { section: &'static str, key: String },
     #[error("`{section}.{key}`: {message}")]
     InvalidValue {
         section: &'static str,

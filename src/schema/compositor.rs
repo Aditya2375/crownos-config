@@ -152,6 +152,11 @@ crate::section! {
         pub session_startup as SessionStartup: Vec<String> = Vec::new(),
         /// Your own programs, started after `session_startup`.
         pub startup as Startup: Vec<String> = Vec::new(),
+        /// Programs of `session_startup` that you do not want. Each entry is
+        /// the exact first word (the program name) of a session entry. It does
+        /// not stop a systemd user unit: mask the unit with
+        /// `systemctl --user mask`. Only the user file sets this key.
+        pub disabled_session_startup as DisabledSessionStartup: Vec<String> = Vec::new(),
         pub gaming as Gaming: GamingOptions = GamingOptions::default(),
     }
 }

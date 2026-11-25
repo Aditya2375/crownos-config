@@ -22,6 +22,7 @@ fn e2e() {
     check_save_records_its_own_hash();
     check_external_edit_breaks_the_hash();
     check_unparseable_file_is_not_clobbered();
+    check_unknown_user_key_across_writes();
     check_watcher();
     check_key_watcher();
 
@@ -283,6 +284,33 @@ fn check_unparseable_file_is_not_clobbered() {
         garbage,
         "a parse failure must not overwrite the user's file"
     );
+}
+
+/// Shows what the writers do with a user key that the schema does not know,
+/// such as `disabled_session_startup` after a rollback to an older release.
+fn check_unknown_user_key_across_writes() {
+    let with_unknown_key = b"(startup: [\"first\"], key_of_a_newer_release: [\"kept\"])";
+
+    write(Compositor::SECTION, with_unknown_key);
+    let mut compositor: Compositor = load(Compositor::SECTION);
+    compositor.startup.push("second".to_owned());
+    save(Compositor::SECTION, &compositor).expect("save compositor");
+    let after_save = String::from_utf8_lossy(&read(Compositor::SECTION)).into_owned();
+    assert!(after_save.contains("second"), "{after_save}");
+    assert!(
+        !after_save.contains("key_of_a_newer_release"),
+        "save keeps an unknown key now; update the report of the writer: {after_save}"
+    );
+
+    write(Compositor::SECTION, with_unknown_key);
+    reset_keys(Compositor::SECTION, &["startup"]).expect("reset startup");
+    let after_reset = String::from_utf8_lossy(&read(Compositor::SECTION)).into_owned();
+    assert!(
+        after_reset.contains("key_of_a_newer_release"),
+        "{after_reset}"
+    );
+
+    std::fs::remove_file(path_for(Compositor::SECTION)).expect("remove compositor file");
 }
 
 /// The watcher delivers external edits, but not our own writes.

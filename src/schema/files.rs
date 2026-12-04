@@ -66,6 +66,14 @@ crate::section! {
         /// Icons or rows.
         pub view_mode as View: ViewMode = ViewMode::Grid,
 
+        /// How large icons are drawn in the icon view, from 0.75 to 2.0. The file manager rounds
+        /// it to its nearest zoom step.
+        pub grid_zoom as GridZoom: f32 = 1.0,
+
+        /// How large rows are drawn in the list view, from 0.75 to 2.0. The file manager rounds
+        /// it to its nearest zoom step.
+        pub list_zoom as ListZoom: f32 = 1.0,
+
         /// Mount removable drives as soon as they are plugged in.
         pub automount as Automount: bool = true,
 
@@ -102,5 +110,13 @@ mod tests {
         assert!(files.show_hidden);
         assert_eq!(files.view_mode, ViewMode::List);
         assert!(files.dirs_first);
+    }
+
+    #[test]
+    fn the_zoom_keys_default_to_full_size_and_read_back() {
+        let files = Files::default();
+        assert_eq!((files.grid_zoom, files.list_zoom), (1.0, 1.0));
+        let files: Files = ron::from_str("(grid_zoom: 1.5, list_zoom: 0.75)").unwrap_or_default();
+        assert_eq!((files.grid_zoom, files.list_zoom), (1.5, 0.75));
     }
 }

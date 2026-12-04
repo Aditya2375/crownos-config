@@ -74,6 +74,12 @@ crate::section! {
         /// it to its nearest zoom step.
         pub list_zoom as ListZoom: f32 = 1.0,
 
+        /// Show the Details inspector on the right of the window.
+        pub details_visible as DetailsVisible: bool = true,
+
+        /// Show only icons in the left sidebar, with the names as tooltips.
+        pub sidebar_compact as SidebarCompact: bool = false,
+
         /// Mount removable drives as soon as they are plugged in.
         pub automount as Automount: bool = true,
 
@@ -118,5 +124,14 @@ mod tests {
         assert_eq!((files.grid_zoom, files.list_zoom), (1.0, 1.0));
         let files: Files = ron::from_str("(grid_zoom: 1.5, list_zoom: 0.75)").unwrap_or_default();
         assert_eq!((files.grid_zoom, files.list_zoom), (1.5, 0.75));
+    }
+
+    #[test]
+    fn the_sidebar_keys_default_to_the_full_window_and_read_back() {
+        let files = Files::default();
+        assert!(files.details_visible && !files.sidebar_compact);
+        let files: Files =
+            ron::from_str("(details_visible: false, sidebar_compact: true)").unwrap_or_default();
+        assert!(!files.details_visible && files.sidebar_compact);
     }
 }

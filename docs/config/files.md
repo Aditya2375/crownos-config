@@ -16,6 +16,8 @@ The consumer is crownos-files, which follows this file while it runs.
 | `sort_reverse` | `bool` | `false` | Reverse the order `sort_by` gives. |
 | `dirs_first` | `bool` | `true` | Keep folders above files whatever the sort key. |
 | `view_mode` | `ViewMode` | `Grid` | Icons or rows. |
+| `grid_zoom` | `f32` | `1.0` | How large icons are drawn in the icon view, from 0.75 to 2.0. The file manager rounds it to its nearest zoom step. |
+| `list_zoom` | `f32` | `1.0` | How large rows are drawn in the list view, from 0.75 to 2.0. The file manager rounds it to its nearest zoom step. |
 | `automount` | `bool` | `true` | Mount removable drives as soon as they are plugged in. |
 | `automount_open` | `bool` | `false` | Open a window on a drive after mounting it automatically. |
 | `confirm_permanent_delete` | `bool` | `true` | Ask before deleting without the trash. |
@@ -65,6 +67,8 @@ The file with every key at its default:
     sort_reverse: false,
     dirs_first: true,
     view_mode: Grid,
+    grid_zoom: 1.0,
+    list_zoom: 1.0,
     automount: true,
     automount_open: false,
     confirm_permanent_delete: true,

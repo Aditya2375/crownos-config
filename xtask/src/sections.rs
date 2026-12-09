@@ -5,14 +5,15 @@
 
 use crownos_config::DynSection;
 use crownos_config::schema::{
-    Agents, AppActions, Appearance, Bar, Bluetooth, Camera, Clipboard, Compositor, ContextAccess,
-    Display, Files, Glass, Input, Keybinds, Lock, Notifications, Plugins, Power, Recorder,
-    Screenshot, Sound, Theme, VisualContext, Voice, Wifi,
+    Agents, Android, AppActions, Appearance, Bar, Bluetooth, Camera, Clipboard, Compositor,
+    ContextAccess, Display, Files, Glass, Inference, Input, Keybinds, Lock, Notifications, Plugins,
+    Power, Recorder, Screenshot, Sound, Theme, VisualContext, Voice, Wifi,
 };
 
 pub(crate) fn defaults() -> Vec<Box<dyn DynSection>> {
     vec![
         Box::new(Agents::default()),
+        Box::new(Android::default()),
         Box::new(AppActions::default()),
         Box::new(Appearance::default()),
         Box::new(Bar::default()),
@@ -24,6 +25,7 @@ pub(crate) fn defaults() -> Vec<Box<dyn DynSection>> {
         Box::new(Display::default()),
         Box::new(Files::default()),
         Box::new(Glass::default()),
+        Box::new(Inference::default()),
         Box::new(Input::default()),
         Box::new(Keybinds::default()),
         Box::new(Lock::default()),

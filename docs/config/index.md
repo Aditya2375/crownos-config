@@ -5,6 +5,7 @@ Every setting is one RON file under `~/.config/crownos/`, named after its sectio
 | Section | File | About | Read by |
 |---|---|---|---|
 | [agents](agents.md) | `agents.ron` | AI agents on this desktop: which programs may drive it, and which applications may show their UI to agents. | The consumer is [crownpositor], which reads this file live. |
+| [android](android.md) | `android.ron` | Android apps, run by `crown-androidd`. | The consumers are `crown-androidd`, which follows this file live, and the settings panel's Android apps page, which writes it. |
 | [app_actions](app_actions.md) | `app_actions.ron` | The actions that applications registered through `crownos_keybind_v1`, and the chord each one has. | It writes this file each time an application registers or removes an action, or a chord changes. To change the chord of an action, add a row to `keybinds.app_keybinds`, not to this file: the compositor writes the row of a running action again at the next change. |
 | [appearance](appearance.md) | `appearance.ron` |  | every CrownOS app, through crownos-config |
 | [bar](bar.md) | `bar.ron` | The status bar: where it sits, how it is shaped and what is on it. | every CrownOS app, through crownos-config |
@@ -16,7 +17,8 @@ Every setting is one RON file under `~/.config/crownos/`, named after its sectio
 | [display](display.md) | `display.ron` |  | every CrownOS app, through crownos-config |
 | [files](files.md) | `files.ron` | The file manager: how folders are listed and what happens when a drive is plugged in. | The consumer is crownos-files, which follows this file while it runs. |
 | [glass](glass.md) | `glass.ron` | The lit edge of the compositor's frosted glass. | every CrownOS app, through crownos-config |
-| [input](input.md) | `input.ron` | Text input: for now, dictation. | The consumer is [crowndictator], which reads this file at startup and follows it live — turning the feature off releases its keyboard grab, and changing the shortcut re-arms it without a restart. |
+| [inference](inference.md) | `inference.ron` | AI models that run on this computer. | The consumers are crownos-inferenced, which serves the models, and sujad, which talks to them. The settings panel's Local AI page writes it. |
+| [input](input.md) | `input.ron` | Text and pointer input: dictation, the keyboard, the mouse and the trackpad. | [crowndictator] reads the dictation keys at startup and follows them live: turning the feature off releases its keyboard grab, and changing the shortcut re-arms it without a restart. The compositor follows the keyboard, mouse and trackpad keys live, and applies them to each device again when it is plugged in. |
 | [keybinds](keybinds.md) | `keybinds.ron` | Desktop-wide keyboard shortcuts. | The consumer is the compositor. It reads this file live, so rebinding takes effect without a restart or a re-login. |
 | [lock](lock.md) | `lock.ron` | The look and behaviour of the lock screen, drawn by the compositor. | The compositor reads this section live. |
 | [notifications](notifications.md) | `notifications.ron` |  | every CrownOS app, through crownos-config |
